@@ -319,5 +319,14 @@
         "imagen": "imagen/gorro-navideño-1.jpeg",
         "imagenes": ["imagen/gorro-navideño-2.jpeg","imagen/mila-1.jpeg","imagen/gorro-navideño-3.jpeg"],
         "descripcion": "¡Dale el espíritu de la Navidad a tus pequeños detalles! 🎅✨ Mini gorro navideño tejido a mano, suave, resistente y lleno de estilo. Perfecto para decorar figuras, muñecos o regalos especiales esta temporada."
+    },
+    {
+        "id": 39,
+        "nombre": "Lina a crochet",
+        "precio": "30.00",
+        "categoria": "Personalizados",
+        "imagen": "imagen/lina-1.png",
+        "imagenes": ["imagen/lina-2.png"],
+        "descripcion": "Hermosa muñeca tejida a mano con delicados detalles en tonos morados y lilas, bolso de corazón y cabello único. Un regalo suave, especial y lleno de encanto."
     }
 ]
