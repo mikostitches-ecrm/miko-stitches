@@ -235,7 +235,7 @@ let todosLosProductos = [];
             }
 
             // 1. Número de teléfono de destino
-            const telefono = "+584248360059"; 
+            const telefono = "+584147493917"; 
 
             // 2. Construimos el texto base del mensaje con emojis seguros (Uso de códigos Unicode)
             let mensaje = "¡Hola! Me gustaria hacer el siguiente pedido en Miko Stitches:\n\n";
@@ -693,7 +693,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const nombre = document.getElementById("nombre-cliente").value.trim();
             const pedido = document.getElementById("detalles-pedido").value.trim();
             const estrellas = "★".repeat(currentRating) + "☆".repeat(5 - currentRating);
-            const telefono = "584248360059";
+            const telefono = "584147493917";
 
             // Emojis escritos como códigos Unicode para que WhatsApp los muestre bien en cualquier navegador
             let mensaje = `¡Hola, Miko Stitches! \n\nQuiero dejar mi opinión para que la publiquen en la página:\n\n`;
@@ -730,7 +730,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Función para solicitar patrones digitales directamente por WhatsApp
 window.comprarPatronWhatsApp = function(nombrePatron, precio) {
-    const telefono = "+584248360059"; 
+    const telefono = "+584147493917"; // Número de WhatsApp de Miko Stitches
     
     let mensaje = `¡Hola, Miko Stitches! 🧶✨\n\n`;
     mensaje += `Me interesa adquirir el patrón digital en PDF:\n`;
