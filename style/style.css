@@ -1030,7 +1030,7 @@ button:hover { background-color: #0056b3; }
 }
 
 /* --- RESPONSIVO PARA MÓVILES --- */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
     /* Mostrar botón hamburguesa en móviles */
     .menu-hamburguesa-btn {
         display: flex;
@@ -2904,5 +2904,31 @@ body { overflow-x: clip; }
     .vista-rapida,
     .producto-img-wrap::after {
         display: none;
+    }
+}
+/* =========================================
+   AJUSTES RESPONSIVE (revisión)
+   ========================================= */
+/* El carrito nunca más ancho que la pantalla */
+.carrito-drawer {
+    max-width: 100%;
+}
+
+@media (max-width: 768px) {
+    /* Evita el zoom automático del iPhone al escribir una opinión */
+    #form-opinion textarea {
+        font-size: 16px;
+    }
+
+    /* Botones del carrito más fáciles de tocar */
+    .btn-qty {
+        width: 34px;
+        height: 34px;
+        font-size: 18px;
+    }
+    .btn-cerrar-drawer {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
     }
 }
