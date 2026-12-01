@@ -2932,3 +2932,189 @@ body { overflow-x: clip; }
         font-size: 20px;
     }
 }
+
+/* =========================================
+   SECCIÓN SOBRE NOSOTROS
+   ========================================= 
+#nosotros {
+    scroll-margin-top: 90px;
+}
+
+.nosotros-section {
+    max-width: 1060px;
+    margin: 70px auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.nosotros-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.nosotros-card {
+    background-color: #ffffff;
+    border: 1px solid #eaeaea;
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 36px;
+    align-items: start;
+    box-sizing: border-box;
+}
+
+.nosotros-aside {
+    background-color: #eef7f6;
+    border-radius: 16px;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    box-sizing: border-box;
+}
+
+.nosotros-galeria {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+}
+
+.nosotros-foto.nosotros-slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.nosotros-foto.nosotros-slide.active {
+    display: block;
+}
+
+.nosotros-controles {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.nosotros-btn {
+    width: 30px;
+    height: 30px;
+    margin: 0;
+    padding: 0 0 2px;
+    border-radius: 50%;
+    border: 1px solid rgba(40, 189, 190, 0.35);
+    background-color: #ffffff;
+    color: #219d9e;
+    font-size: 18px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nosotros-btn:hover {
+    background-color: #28BDBE;
+    color: #ffffff;
+}
+
+.nosotros-puntos {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nosotros-punto {
+    width: 8px;
+    height: 8px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(40, 189, 190, 0.35);
+    cursor: pointer;
+    transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.nosotros-punto.active {
+    width: 18px;
+    border-radius: 5px;
+    background-color: #28BDBE;
+}
+
+.nosotros-tag {
+    background-color: #ffffff;
+    color: #219d9e;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(40, 189, 190, 0.25);
+}
+
+.nosotros-textos p {
+    color: #555;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0 0 14px 0;
+}
+
+.nosotros-firma {
+    margin-top: 22px;
+    padding: 16px 20px;
+    background-color: #eef7f6;
+    border-left: 4px solid #28BDBE;
+    border-radius: 12px;
+}
+
+.nosotros-firma-intro {
+    display: block;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: #666;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.nosotros-firma-marca {
+    display: block;
+    font-size: 18px;
+    color: #332222;
+}
+
+.nosotros-lema {
+    margin: 4px 0 !important;
+    font-style: italic;
+    font-weight: 600;
+    color: #219d9e !important;
+}
+
+.nosotros-firma-etiquetas {
+    display: block;
+    font-size: 13px;
+    color: #555;
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .nosotros-card {
+        grid-template-columns: 1fr;
+        padding: 22px 18px;
+        gap: 24px;
+    }
+
+    .nosotros-aside {
+        max-width: 280px;
+        width: 100%;
+        margin: 0 auto;
+    }
+}*/
