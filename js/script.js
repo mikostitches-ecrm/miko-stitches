@@ -937,21 +937,21 @@ function cambiarFotoGaleria(paso) {
             src: './imagen/miko.jpg',
             alt: 'Logo de Miko Stitches',
             titulo: 'Inspiración y primeros pasos',
-            desc: 'El gusto por este arte y la exploración de formas despertaron nuestras ganas de crear.'
+            desc: 'Nuestro interés por el crochet despertó el deseo de aprender, experimentar y dar vida a nuestras primeras creaciones.'
         },
         {
             tipo: 'imagen',
             src: './imagen/spiderman.png',
-            alt: 'Muñeca tejida a crochet con detalles lila por Miko Stitches',
-            titulo: 'Práctica y piezas',
-            desc: 'Con cada puntada fuimos perfeccionando detalles y dando vida a creaciones hechas a mano.'
+            alt: 'Spiderman tejido a crochet por Miko Stitches',
+            titulo: 'Práctica y primeras creaciones',
+            desc: 'A través de la práctica, fuimos mejorando nuestras técnicas y desarrollando las habilidades necesarias para crear cada pieza.'
         },
         {
             tipo: 'imagen',
             src: './imagen/girasol.jpg',
             alt: 'Girasol tejido a crochet en maceta por Miko Stitches',
             titulo: 'Hecho a mano',
-            desc: 'Amigurumis, flores y detalles tejidos con dedicación para regalos especiales.'
+            desc: 'Cada creación es elaborada artesanalmente, cuidando los detalles y combinando creatividad y dedicación en cada pieza.'
         }
     ];
 
