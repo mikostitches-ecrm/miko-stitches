@@ -3191,13 +3191,13 @@ body { overflow-x: clip; }
     text-align: center;
 }
 
-.preview-durazno {
+/*.preview-durazno {
     background-color: #f8e9df;
     color: #5c493e;
     font-size: 10.5px;
     font-weight: 600;
     text-align: center;
-}
+}*/
 
 .preview-foto {
     padding: 0;
