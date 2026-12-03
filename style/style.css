@@ -579,7 +579,7 @@ button:hover { background-color: #0056b3; }
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    justify-content: space-between; /* Distribuye elementos arriba, centro y abajo *
+    justify-content: space-between; /* Distribuye elementos arriba, centro y abajo */
     transform: translateX(100%); /* Lo esconde inicialmente hacia la derecha fuera de pantalla */
     transition: transform 0.3s ease;
 }
@@ -1213,20 +1213,20 @@ button:hover { background-color: #0056b3; }
 
 .btn-seguir-comprando:hover {
     background-color: #eef7f6;
-}*/ 
+}
 
 /* Contenedor principal del carrusel */
 /* Forzamos el ancho exacto del carrusel en píxeles grandes para que abarque toda la pantalla */
 .carrusel-banner-container {
     position: relative;
     width: 100%;
-    max-width: 1250px;    /* Ancho ideal para que luzca grande pero elegante en pantallas de PC */
-    margin: 20px auto;    /* Centrado automático limpio */
-    border-radius: 16px;
+    max-width: none;      /* ancho completo, como se veía antes */
+    margin: 0;            /* sin centrado ni separación extra */
+    border-radius: 0;     /* sin esquinas redondeadas que recorten el banner */
     overflow: hidden;
-    background: #fff;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-    border: 1px solid #e0e0e0;
+    background: none;
+    box-shadow: none;
+    border: none;
     box-sizing: border-box;
 }
 
@@ -2779,6 +2779,7 @@ body { overflow-x: clip; }
 .carrusel-imagen-flyer {
     aspect-ratio: 1808 / 592;
     height: auto;
+    max-height: none;   /* sin tope de altura: así no quedan franjas laterales en pantallas anchas */
 }
 
 /* =========================================
@@ -2934,187 +2935,588 @@ body { overflow-x: clip; }
 }
 
 /* =========================================
-   SECCIÓN SOBRE NOSOTROS
-   ========================================= 
+   SECCIÓN SOBRE NOSOTROS (ESTILO TARJETAS + VISOR)
+   ========================================= */
 #nosotros {
     scroll-margin-top: 90px;
 }
 
 .nosotros-section {
-    max-width: 1060px;
+    max-width: 1140px;
     margin: 70px auto;
     padding: 0 20px;
     box-sizing: border-box;
 }
 
-.nosotros-header {
-    text-align: center;
-    margin-bottom: 32px;
+.nosotros-titulo-principal {
+    font-size: 32px;
+    font-weight: 800;
+    color: #1f2937;
+    margin: 0 0 24px 0;
 }
 
-.nosotros-card {
-    background-color: #ffffff;
-    border: 1px solid #eaeaea;
-    border-radius: 20px;
-    padding: 32px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+.nosotros-layout {
     display: grid;
-    grid-template-columns: 260px minmax(0, 1fr);
-    gap: 36px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 24px;
     align-items: start;
+}
+
+.nosotros-historia-card,
+.nosotros-visor-card {
+    background-color: #ffffff;
+    border: 1px solid #e6ecec;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
     box-sizing: border-box;
 }
 
-.nosotros-aside {
-    background-color: #eef7f6;
-    border-radius: 16px;
-    padding: 20px 16px;
+.nosotros-historia-card {
+    padding: 32px;
+}
+
+.nosotros-historia-card h3 {
+    margin: 0 0 20px 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #219d9e;
+}
+
+.nosotros-historia-card p {
+    margin: 0 0 16px 0;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: #4b5563;
+}
+
+.nosotros-divisor {
+    border: none;
+    border-top: 1px solid #edf2f2;
+    margin: 22px 0 18px 0;
+}
+
+.nosotros-marca-nombre {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 4px;
+}
+
+.nosotros-cita {
+    margin: 0 0 4px 0 !important;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 14px !important;
+    color: #219d9e !important;
+}
+
+.nosotros-sublinea {
+    display: block;
+    font-size: 12.5px;
+    color: #6b7280;
+}
+
+/* Columna derecha */
+.nosotros-galeria-columna {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    box-sizing: border-box;
+    gap: 18px;
 }
 
-.nosotros-galeria {
+.nosotros-visor-card {
+    padding: 18px;
+}
+
+.nosotros-visor-pantalla {
+    position: relative;
     width: 100%;
-    aspect-ratio: 1 / 1;
+    height: 310px;
     border-radius: 14px;
     overflow: hidden;
-    background-color: #ffffff;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
-}
-
-.nosotros-foto.nosotros-slide {
-    display: none;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.nosotros-foto.nosotros-slide.active {
-    display: block;
-}
-
-.nosotros-controles {
+    background-color: #e6f4f1;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
 }
 
-.nosotros-btn {
-    width: 30px;
-    height: 30px;
+.nosotros-visor-texto-slide {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    box-sizing: border-box;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1f4e4d;
+}
+
+.nosotros-visor-pantalla img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.nosotros-visor-flecha {
+    position: absolute;
+    bottom: 12px;
+    width: 34px;
+    height: 34px;
     margin: 0;
     padding: 0 0 2px;
     border-radius: 50%;
-    border: 1px solid rgba(40, 189, 190, 0.35);
+    border: 1px solid #d1d5db;
     background-color: #ffffff;
-    color: #219d9e;
+    color: #374151;
     font-size: 18px;
     line-height: 1;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.nosotros-btn:hover {
+.nosotros-visor-flecha:hover {
     background-color: #28BDBE;
+    border-color: #28BDBE;
     color: #ffffff;
 }
 
-.nosotros-puntos {
+.nosotros-visor-flecha.prev {
+    right: 54px;
+}
+
+.nosotros-visor-flecha.next {
+    right: 12px;
+}
+
+.nosotros-visor-pie {
     display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    padding-top: 16px;
+}
+
+.nosotros-visor-info h4 {
+    margin: 0 0 6px 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.nosotros-visor-info p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #6b7280;
+}
+
+.nosotros-btn-ampliar {
+    flex-shrink: 0;
+    margin: 0;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #d5e7e6;
+    background-color: #eef7f6;
+    color: #1f2937;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
     align-items: center;
     gap: 6px;
-}
-
-.nosotros-punto {
-    width: 8px;
-    height: 8px;
-    margin: 0;
-    padding: 0;
-    border: none;
-    border-radius: 50%;
-    background-color: rgba(40, 189, 190, 0.35);
     cursor: pointer;
-    transition: width 0.2s ease, background-color 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.nosotros-punto.active {
-    width: 18px;
-    border-radius: 5px;
-    background-color: #28BDBE;
+.nosotros-btn-ampliar:hover {
+    background-color: #dcf0ee;
+    border-color: #28BDBE;
 }
 
-.nosotros-tag {
+/* 3 miniaturas inferiores */
+.nosotros-thumbs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.nosotros-thumb-card {
     background-color: #ffffff;
-    color: #219d9e;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 6px 14px;
-    border-radius: 999px;
-    border: 1px solid rgba(40, 189, 190, 0.25);
+    border: 1.5px solid #e6ecec;
+    border-radius: 16px;
+    padding: 10px;
+    margin: 0;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
 }
 
-.nosotros-textos p {
-    color: #555;
-    font-size: 15px;
-    line-height: 1.7;
-    margin: 0 0 14px 0;
+.nosotros-thumb-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(40, 189, 190, 0.5);
 }
 
-.nosotros-firma {
-    margin-top: 22px;
-    padding: 16px 20px;
-    background-color: #eef7f6;
-    border-left: 4px solid #28BDBE;
-    border-radius: 12px;
+.nosotros-thumb-card.active {
+    border-color: #28BDBE;
+    box-shadow: 0 6px 18px rgba(40, 189, 190, 0.14);
 }
 
-.nosotros-firma-intro {
-    display: block;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.7px;
-    color: #666;
+.nosotros-thumb-preview {
+    width: 100%;
+    height: 76px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.preview-menta {
+    background-color: #e6f4f1;
+    color: #2d5a58;
+    font-size: 10.5px;
     font-weight: 600;
+    text-align: center;
+}
+
+.preview-durazno {
+    background-color: #f8e9df;
+    color: #5c493e;
+    font-size: 10.5px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.preview-foto {
+    padding: 0;
+    background-color: #f3f4f6;
+}
+
+.preview-foto img,
+.preview-durazno img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.nosotros-thumb-card strong {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #1f2937;
     margin-bottom: 2px;
 }
 
-.nosotros-firma-marca {
+.nosotros-thumb-card small {
     display: block;
-    font-size: 18px;
-    color: #332222;
+    font-size: 11px;
+    color: #6b7280;
+    line-height: 1.3;
 }
 
-.nosotros-lema {
-    margin: 4px 0 !important;
-    font-style: italic;
-    font-weight: 600;
-    color: #219d9e !important;
+/* Modal para ampliar */
+.nosotros-lightbox {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.72);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 9999;
 }
 
-.nosotros-firma-etiquetas {
+.nosotros-lightbox[hidden] {
+    display: none !important;
+}
+
+.nosotros-lightbox-contenido {
+    position: relative;
+    background-color: #ffffff;
+    border-radius: 18px;
+    padding: 24px;
+    max-width: 640px;
+    width: 100%;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.nosotros-lightbox-cerrar {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    border: none;
+    background-color: #f3f4f6;
+    color: #1f2937;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.nosotros-lightbox-cuerpo-img {
+    width: 100%;
+    max-height: 440px;
+    object-fit: contain;
+    border-radius: 12px;
     display: block;
+    background-color: #f9fafb;
+}
+
+.nosotros-lightbox-cuerpo-texto {
+    min-height: 220px;
+    border-radius: 12px;
+    background-color: #e6f4f1;
+    color: #1f4e4d;
+    font-size: 22px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+}
+
+.nosotros-lightbox-pie {
+    margin: 14px 0 0 0;
+    font-size: 14px;
+    color: #4b5563;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .nosotros-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .nosotros-visor-pantalla {
+        height: 260px;
+    }
+}
+
+@media (max-width: 560px) {
+    .nosotros-historia-card {
+        padding: 22px 18px;
+    }
+
+    .nosotros-visor-pie {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nosotros-thumbs-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nosotros-thumb-preview {
+        height: 120px;
+    }
+}
+
+/* =========================================
+   SOBRE NOSOTROS: REVISIÓN (encabezado, hover, visor, móvil)
+   ========================================= */
+.nosotros-header {
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+/* BUG: el estilo global "button:hover" (azul) pintaba de azul las miniaturas y la X del lightbox */
+.nosotros-thumb-card:hover,
+.nosotros-thumb-card:active {
+    background-color: #ffffff;
+    color: inherit;
+}
+.nosotros-lightbox-cerrar:hover {
+    background-color: #e5e7eb;
+    color: #1f2937;
+}
+.nosotros-thumb-card.active {
+    background-color: #f4fbfb;
+}
+
+/* Indicador de foco para quien navega con teclado */
+.nosotros-thumb-card:focus-visible,
+.nosotros-visor-flecha:focus-visible,
+.nosotros-btn-ampliar:focus-visible,
+.nosotros-lightbox-cerrar:focus-visible {
+    outline: 3px solid #28BDBE;
+    outline-offset: 2px;
+}
+
+/* Fichas de valores bajo la historia */
+.nosotros-valores {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0;
+    margin: 22px 0 0;
+}
+.nosotros-valores li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #eef7f6;
+    color: #1f6d6b;
+    border: 1px solid rgba(40, 189, 190, 0.25);
+    border-radius: 999px;
+    padding: 7px 14px;
     font-size: 13px;
-    color: #555;
-    font-weight: 500;
+    font-weight: 600;
 }
+
+/* Visor: proporción fija (no salta de tamaño al cambiar de diapositiva) */
+.nosotros-visor-pantalla {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    max-height: 420px;
+}
+.nosotros-visor-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.nosotros-visor-texto-slide {
+    background-image: linear-gradient(135deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 60%);
+    font-size: 22px;
+    line-height: 1.35;
+}
+
+/* Flechas a los lados (igual que el carrusel de productos) */
+.nosotros-visor-flecha {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+    font-size: 24px;
+    background-color: rgba(255, 255, 255, 0.92);
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+.nosotros-visor-flecha.prev { left: 10px; right: auto; }
+.nosotros-visor-flecha.next { right: 10px; left: auto; }
+.nosotros-visor-flecha:hover {
+    transform: translateY(-50%) scale(1.08);
+}
+
+/* Aparición suave al cambiar de diapositiva */
+@keyframes nosotrosFadeIn {
+    from { opacity: 0; transform: scale(1.02); }
+    to   { opacity: 1; transform: scale(1); }
+}
+.nosotros-fade-in {
+    animation: nosotrosFadeIn 0.35s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+    .nosotros-fade-in { animation: none; }
+}
+
+/* Lightbox: nada se sale de la pantalla */
+.nosotros-lightbox-contenido {
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+.nosotros-lightbox-cuerpo-img {
+    max-height: 60vh;
+}
+
+/* Escritorio: el visor acompaña la lectura de la historia */
+@media (min-width: 901px) {
+    .nosotros-galeria-columna {
+        position: sticky;
+        top: 100px;
+    }
+}
+
+/* Móvil: las 3 miniaturas se quedan en una fila compacta (antes ocupaban 3 filas enormes) */
+@media (max-width: 560px) {
+    .nosotros-thumbs-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .nosotros-thumb-card {
+        padding: 6px;
+        border-radius: 12px;
+    }
+    .nosotros-thumb-preview {
+        height: 64px;
+        margin-bottom: 6px;
+        padding: 4px;
+    }
+    .preview-menta,
+    .preview-durazno {
+        font-size: 9px;
+    }
+    .nosotros-thumb-card strong { font-size: 11px; }
+    .nosotros-thumb-card small  { display: none; }
+    .nosotros-visor-pantalla { max-height: 300px; }
+    .nosotros-visor-texto-slide { font-size: 18px; }
+    .nosotros-btn-ampliar { align-self: flex-end; }
+    .nosotros-visor-flecha { width: 34px; height: 34px; font-size: 22px; }
+}
+
+/* =========================================
+   FONDOS POR SECCIÓN (franjas de ancho completo que se alternan)
+   Para cambiar los colores, edita solo estas 2 variables.
+   ========================================= */
+:root {
+    --franja-a: #f4f4f9;   /* gris claro (el fondo actual de la página) */
+    --franja-b: #e6f5f4;   /* turquesa muy suave, acorde a la marca */
+}
+
+/* El carrusel queda pegado a la primera franja */
+.carrusel-banner-container {
+    margin-bottom: 0 !important;
+}
+
+/* Las secciones tienen ancho máximo; el color se extiende a los lados con box-shadow + clip-path */
+.main-container,
+.posts-container-general,
+.nosotros-section,
+.testimonios-section,
+.seccion-proceso,
+.faq-section {
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 60px;
+    padding-bottom: 60px;
+    clip-path: inset(0 -100vmax);
+}
+
+.main-container          { background: var(--franja-b); box-shadow: 0 0 0 100vmax var(--franja-b); }
+.posts-container-general { background: var(--franja-a); box-shadow: 0 0 0 100vmax var(--franja-a); }
+.nosotros-section        { background: var(--franja-b); box-shadow: 0 0 0 100vmax var(--franja-b); }
+.testimonios-section     { background: var(--franja-a); box-shadow: 0 0 0 100vmax var(--franja-a); }
+.seccion-proceso         { background: var(--franja-b); box-shadow: 0 0 0 100vmax var(--franja-b); }
+.faq-section             { background: var(--franja-a); box-shadow: 0 0 0 100vmax var(--franja-a); }
 
 @media (max-width: 768px) {
-    .nosotros-card {
-        grid-template-columns: 1fr;
-        padding: 22px 18px;
-        gap: 24px;
+    .main-container,
+    .posts-container-general,
+    .nosotros-section,
+    .testimonios-section,
+    .seccion-proceso,
+    .faq-section {
+        padding-top: 40px;
+        padding-bottom: 40px;
     }
-
-    .nosotros-aside {
-        max-width: 280px;
-        width: 100%;
-        margin: 0 auto;
-    }
-}*/
+}

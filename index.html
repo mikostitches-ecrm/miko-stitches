@@ -48,7 +48,7 @@
             <li><a href="">Inicio</a></li>
             <li><a href="#catalogo">Catálogo</a></li><!-- 👈 Vinculado al id="catalogo" -->
             <li><a href="#post">Post</a></li>
-            <li><a href="#">Nosotros</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
             <!--<li><a href="#">Personalizado</a></li>-->
             <li><a href="#opiniones">Opiniones</a></li>
             <li><a href="#faq">FAQ</a></li> <!-- 👈 O "Ayuda / Dudas" con un icono -->
@@ -261,35 +261,19 @@
     </div>
 </section>
 
-<!-- SECCIÓN SOBRE NOSOTROS / QUIÉNES SOMOS
+<!-- SECCIÓN SOBRE NOSOTROS -->
 <section id="nosotros" class="nosotros-section">
     <div class="nosotros-header">
-        <span class="subtitulo-tienda">SOBRE NOSOTROS</span>
-        <h2 class="titulo-tienda">¡Bienvenidos a Miko Stitches!</h2>
+        <span class="subtitulo-tienda">CONOCE NUESTRA HISTORIA</span>
+        <h2 class="titulo-tienda">Sobre nosotros</h2>
+        <p class="descripcion-tienda">Detrás de cada puntada hay una historia hecha con curiosidad y cariño.</p>
     </div>
 
-    <div class="nosotros-card">
-        <div class="nosotros-aside">
-            <div class="nosotros-galeria" id="nosotrosGaleria">
-                <img src="./imagen/miko.jpg" alt="Logo de Miko Stitches" class="nosotros-foto nosotros-slide active" loading="lazy">
-                <img src="./imagen/muneca-lila.jpg" alt="Muñeca tejida a crochet con detalles lila por Miko Stitches" class="nosotros-foto nosotros-slide" loading="lazy">
-                <img src="./imagen/girasol.jpg" alt="Girasol tejido a crochet en maceta por Miko Stitches" class="nosotros-foto nosotros-slide" loading="lazy">
-            </div>
+    <div class="nosotros-layout">
+        <!-- Columna izquierda: Historia y firma -->
+        <article class="nosotros-historia-card">
+            <h3>¡Bienvenidos a Miko Stitches!</h3>
 
-            <div class="nosotros-controles">
-                <button type="button" class="nosotros-btn" id="nosotrosPrev" aria-label="Foto anterior">&#8249;</button>
-                <div class="nosotros-puntos" id="nosotrosPuntos">
-                    <button type="button" class="nosotros-punto active" aria-label="Ver logo de Miko Stitches"></button>
-                    <button type="button" class="nosotros-punto" aria-label="Ver muñeca tejida"></button>
-                    <button type="button" class="nosotros-punto" aria-label="Ver girasol tejido"></button>
-                </div>
-                <button type="button" class="nosotros-btn" id="nosotrosNext" aria-label="Siguiente foto">&#8250;</button>
-            </div>
-
-            <span class="nosotros-tag">🧶 Hecho a mano</span>
-        </div>
-
-        <div class="nosotros-textos">
             <p>
                 Nuestro emprendimiento nació a partir de la curiosidad por el crochet y los amigurumis. Todo comenzó al descubrir videos sobre este arte, que despertaron nuestro interés por aprender y experimentar con diferentes técnicas.
             </p>
@@ -306,14 +290,81 @@
                 Gracias por visitar Miko Stitches y conocer nuestro trabajo. Esperamos que encuentres algo que te guste y que disfrutes tanto de nuestras creaciones como nosotros disfrutamos realizándolas.
             </p>
 
-            <div class="nosotros-firma">
-                <strong class="nosotros-firma-marca">Miko Stitches</strong>
-                <p class="nosotros-lema">«Detalles únicos, hechos a mano.»</p>
-                <span class="nosotros-firma-etiquetas">Amigurumis · Crochet · Creaciones artesanales</span>
+            <ul class="nosotros-valores">
+                <li><span aria-hidden="true">🧶</span> Hecho a mano</li>
+                <li><span aria-hidden="true">🎁</span> Bajo pedido</li>
+                <li><span aria-hidden="true">📍</span> Cumaná, Venezuela</li>
+            </ul>
+
+            <hr class="nosotros-divisor">
+
+            <div class="nosotros-firma-bloque">
+                <strong class="nosotros-marca-nombre">Miko Stitches</strong>
+                <p class="nosotros-cita">«Detalles únicos, hechos a mano.»</p>
+                <span class="nosotros-sublinea">Amigurumis · Crochet · Creaciones artesanales</span>
+            </div>
+        </article>
+
+        <!-- Columna derecha: Visor principal + 3 miniaturas -->
+        <div class="nosotros-galeria-columna">
+            <div class="nosotros-visor-card">
+                <div class="nosotros-visor-pantalla" id="nosotrosVisorPantalla">
+                    <!-- Se rellena automáticamente al cambiar de diapositiva -->
+                     
+                </div>
+
+                <div class="nosotros-visor-pie">
+                    <div class="nosotros-visor-info">
+                        <h4 id="nosotrosVisorTitulo">Inspiración y primeros pasos</h4>
+                        <p id="nosotrosVisorDesc">El gusto por este arte y la exploración de formas despertaron nuestras ganas de crear.</p>
+                </div>
+
+                    <button type="button" class="nosotros-btn-ampliar" id="nosotrosBtnAmpliar">
+                        <span>⤢</span> Ampliar
+                    </button>
+                </div>
+            </div>
+
+            <div class="nosotros-thumbs-grid" id="nosotrosThumbsGrid">
+                <!-- Miniatura 1 -->
+                <button type="button" class="nosotros-thumb-card active" data-index="0" aria-pressed="true">
+                    <div class="nosotros-thumb-preview preview-menta">
+                        <img src="./imagen/miko.jpg" alt="Logo de Miko Stitches" loading="lazy">
+                    </div>
+                    <strong>El comienzo</strong>
+                    <small>Primeras puntadas</small>
+                </button>
+
+                <!-- Miniatura 2 -->
+                <button type="button" class="nosotros-thumb-card" data-index="1" aria-pressed="false">
+                    <div class="nosotros-thumb-preview preview-foto">
+                        <img src="./imagen/spiderman.png" alt="Spiderman tejido a crochet" loading="lazy">
+                    </div>
+                    <strong>Práctica y piezas</strong>
+                    <small>Afición que crece</small>
+                </button>
+
+                <!-- Miniatura 3 -->
+                <button type="button" class="nosotros-thumb-card" data-index="2" aria-pressed="false">
+                    <div class="nosotros-thumb-preview preview-durazno">
+                        <img src="./imagen/girasol.jpg" alt="Girasol tejido en maceta" loading="lazy">
+                    </div>
+                    <strong>Hecho a mano</strong>
+                    <small>Amigurumis y detalles</small>
+                </button>
             </div>
         </div>
     </div>
-</section>-->
+
+    <!-- Modal para ampliar la imagen seleccionada -->
+    <div class="nosotros-lightbox" id="nosotrosLightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada" hidden>
+        <div class="nosotros-lightbox-contenido">
+            <button type="button" class="nosotros-lightbox-cerrar" id="nosotrosLightboxCerrar" aria-label="Cerrar vista ampliada">✕</button>
+            <div id="nosotrosLightboxCuerpo"></div>
+            <p class="nosotros-lightbox-pie" id="nosotrosLightboxPie"></p>
+        </div>
+    </div>
+</section>
 
 <!-- Sección de Testimonios / Opiniones -->
 <section id="opiniones" class="testimonios-section">
@@ -540,6 +591,7 @@
             <ul>
                 <li><a href="">Inicio</a></li>
                 <li><a href="#catalogo">Catálogo</a></li>
+                <li><a href="#nosotros">Sobre Nosotros</a></li>
                 <li><a href="#proceso">Proceso de Creación</a></li>
                 <li><a href="#opiniones">Opiniones</a></li>
                 <li><a href="#faq">Preguntas Frecuentes</a></li>

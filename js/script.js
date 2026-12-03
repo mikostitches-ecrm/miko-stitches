@@ -482,7 +482,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let currentRating = 5;
 
     // Reseñas de respaldo: solo se usan si no se puede leer opiniones.json
-    /*const reseñasRespaldo = [
+    const reseñasRespaldo = [] /*[
         { nombre: "María G.", pedido: "Cumaná • Pedido Personalizado", rating: 5, texto: "¡El amigurumi de Luffy quedó idéntico! Quedé enamorada de cada detalle. La atención excelente." },
         { nombre: "Carlos R.", pedido: "Cumaná • Llavero", rating: 5, texto: "Le regalé un llaverito de Groot a mi pareja y le encantó. El acabado del tejido es súper firme." },
         { nombre: "Jose A.", pedido: "Cumaná • Llavero", rating: 5, texto: "Excelente pedido. me gusto mucho. muchas gracias." },
@@ -913,4 +913,181 @@ function cambiarFotoGaleria(paso) {
         if (e.key === 'ArrowLeft') cambiarFotoGaleria(-1);
         if (e.key === 'ArrowRight') cambiarFotoGaleria(1);
     });
+})();
+
+// =========================================
+// VISOR INTERACTIVO EN SECCIÓN SOBRE NOSOTROS
+// =========================================
+(function () {
+    const pantalla = document.getElementById('nosotrosVisorPantalla');
+    const tituloEl = document.getElementById('nosotrosVisorTitulo');
+    const descEl = document.getElementById('nosotrosVisorDesc');
+    const thumbs = Array.from(document.querySelectorAll('#nosotrosThumbsGrid .nosotros-thumb-card'));
+    const btnAmpliar = document.getElementById('nosotrosBtnAmpliar');
+    const lightbox = document.getElementById('nosotrosLightbox');
+    const lightboxCuerpo = document.getElementById('nosotrosLightboxCuerpo');
+    const lightboxPie = document.getElementById('nosotrosLightboxPie');
+    const lightboxCerrar = document.getElementById('nosotrosLightboxCerrar');
+
+    if (!pantalla || thumbs.length === 0) return;
+
+    const diapositivas = [
+        {
+            tipo: 'imagen',
+            src: './imagen/miko.jpg',
+            alt: 'Logo de Miko Stitches',
+            titulo: 'Inspiración y primeros pasos',
+            desc: 'El gusto por este arte y la exploración de formas despertaron nuestras ganas de crear.'
+        },
+        {
+            tipo: 'imagen',
+            src: './imagen/spiderman.png',
+            alt: 'Muñeca tejida a crochet con detalles lila por Miko Stitches',
+            titulo: 'Práctica y piezas',
+            desc: 'Con cada puntada fuimos perfeccionando detalles y dando vida a creaciones hechas a mano.'
+        },
+        {
+            tipo: 'imagen',
+            src: './imagen/girasol.jpg',
+            alt: 'Girasol tejido a crochet en maceta por Miko Stitches',
+            titulo: 'Hecho a mano',
+            desc: 'Amigurumis, flores y detalles tejidos con dedicación para regalos especiales.'
+        }
+    ];
+
+    // Precarga de las fotos para que al cambiar de diapositiva no haya parpadeo
+    diapositivas.forEach(d => { if (d.tipo === 'imagen') { const pre = new Image(); pre.src = d.src; } });
+
+    let indiceActual = 0;
+
+    // Crea el contenido (foto o texto) de una diapositiva; se reutiliza en el visor y en el lightbox
+    function crearContenido(item, claseImg, claseTexto) {
+        if (item.tipo === 'imagen') {
+            const img = document.createElement('img');
+            img.src = item.src;
+            img.alt = item.alt;
+            img.className = claseImg;
+            return img;
+        }
+        const div = document.createElement('div');
+        div.className = claseTexto;
+        div.style.backgroundColor = item.fondo || '#e6f4f1';
+        div.textContent = item.texto;
+        return div;
+    }
+
+    function crearFlecha(clase, etiqueta, simbolo, paso) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `nosotros-visor-flecha ${clase}`;
+        btn.setAttribute('aria-label', etiqueta);
+        btn.innerHTML = simbolo;
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            irADiapositiva(indiceActual + paso);
+        });
+        return btn;
+    }
+
+    function renderVisor() {
+        const item = diapositivas[indiceActual];
+        if (!item) return;
+
+        pantalla.innerHTML = '';
+
+        const contenido = crearContenido(item, 'nosotros-visor-img', 'nosotros-visor-texto-slide');
+        contenido.classList.add('nosotros-fade-in'); // aparece suavemente
+        pantalla.appendChild(contenido);
+
+        pantalla.append(
+            crearFlecha('prev', 'Diapositiva anterior', '&#8249;', -1),
+            crearFlecha('next', 'Siguiente diapositiva', '&#8250;', 1)
+        );
+
+        if (tituloEl) tituloEl.textContent = item.titulo;
+        if (descEl) descEl.textContent = item.desc;
+
+        thumbs.forEach((thumb, idx) => {
+            const activa = idx === indiceActual;
+            thumb.classList.toggle('active', activa);
+            thumb.setAttribute('aria-pressed', activa ? 'true' : 'false');
+        });
+    }
+
+    function irADiapositiva(nuevoIndice) {
+        indiceActual = (nuevoIndice + diapositivas.length) % diapositivas.length;
+        renderVisor();
+        if (lightbox && !lightbox.hidden) llenarLightbox();
+    }
+
+    thumbs.forEach((thumb, idx) => {
+        thumb.addEventListener('click', () => irADiapositiva(idx));
+    });
+
+    // Deslizar con el dedo en el celular
+    let inicioX = null;
+    function registrarSwipe(el) {
+        el.addEventListener('touchstart', (e) => { inicioX = e.touches[0].clientX; }, { passive: true });
+        el.addEventListener('touchend', (e) => {
+            if (inicioX === null) return;
+            const dif = e.changedTouches[0].clientX - inicioX;
+            inicioX = null;
+            if (Math.abs(dif) > 40) irADiapositiva(indiceActual + (dif < 0 ? 1 : -1));
+        });
+    }
+    registrarSwipe(pantalla);
+
+    // --- Lightbox (vista ampliada) ---
+    let elementoPrevioFoco = null;
+
+    function llenarLightbox() {
+        const item = diapositivas[indiceActual];
+        lightboxCuerpo.innerHTML = '';
+        lightboxCuerpo.appendChild(crearContenido(item, 'nosotros-lightbox-cuerpo-img', 'nosotros-lightbox-cuerpo-texto'));
+        if (lightboxPie) lightboxPie.textContent = `${item.titulo} — ${item.desc}`;
+    }
+
+    function abrirLightbox() {
+        elementoPrevioFoco = document.activeElement;
+        llenarLightbox();
+        lightbox.hidden = false;
+        document.body.style.overflow = 'hidden'; // bloquea el scroll de la página de atrás
+        if (lightboxCerrar) lightboxCerrar.focus();
+    }
+
+    function cerrarLightbox() {
+        if (!lightbox || lightbox.hidden) return;
+        lightbox.hidden = true;
+        document.body.style.overflow = '';
+        if (elementoPrevioFoco && elementoPrevioFoco.focus) elementoPrevioFoco.focus();
+    }
+
+    if (btnAmpliar && lightbox && lightboxCuerpo) {
+        btnAmpliar.addEventListener('click', abrirLightbox);
+        registrarSwipe(lightboxCuerpo);
+    }
+
+    if (lightboxCerrar) lightboxCerrar.addEventListener('click', cerrarLightbox);
+
+    if (lightbox) {
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) cerrarLightbox();
+        });
+    }
+
+    // Teclado: Esc cierra; flechas cambian de diapositiva (con el lightbox abierto o con el foco dentro del visor)
+    document.addEventListener('keydown', (e) => {
+        const lightboxAbierto = lightbox && !lightbox.hidden;
+        if (e.key === 'Escape' && lightboxAbierto) {
+            cerrarLightbox();
+            return;
+        }
+        const foco = document.activeElement;
+        const enVisor = foco && foco.closest && foco.closest('.nosotros-galeria-columna');
+        if (!lightboxAbierto && !enVisor) return;
+        if (e.key === 'ArrowLeft') irADiapositiva(indiceActual - 1);
+        if (e.key === 'ArrowRight') irADiapositiva(indiceActual + 1);
+    });
+
+    renderVisor();
 })();
