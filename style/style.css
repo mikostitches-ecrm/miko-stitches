@@ -173,7 +173,7 @@ button:hover { background-color: #0056b3; }
 }
 .subtitulo-tienda {
     color: #29B6B6;
-    font-size: 14px;
+    font-size: 18px;
     font-weight: bold;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -187,7 +187,7 @@ button:hover { background-color: #0056b3; }
 }
 .descripcion-tienda {
     color: #666;
-    font-size: 16px;
+    font-size: 18px;
     margin: 0;
 }
 
@@ -890,7 +890,7 @@ button:hover { background-color: #0056b3; }
 
 .modal-description {
     color: #666;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.5;
     margin-bottom: 20px;
 }
@@ -1419,13 +1419,13 @@ button:hover { background-color: #0056b3; }
 
 .posts-header h2 {
     color: #333;
-    font-size: 28px;
+    font-size: 38px;
     margin-bottom: 8px;
 }
 
 .posts-header p {
     color: #666;
-    font-size: 16px;
+    font-size: 18px;
 }
 
 /* Cuadrícula de tarjetas de posts */
@@ -1916,7 +1916,7 @@ button:hover { background-color: #0056b3; }
 
 .subtitulo-seccion{
     color: #29B6B6;
-    font-size: 14px;
+    font-size: 18px;
     font-weight: bold;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -1928,14 +1928,14 @@ button:hover { background-color: #0056b3; }
 }
 
 .proceso-header h2 {
-    font-size: 2.2rem;
+    font-size: 38px;
     color: #2c2c2c;
     margin: 10px 0;
 }
 
 .proceso-header p {
     color: #666;
-    font-size: 1rem;
+    font-size: 18px;
 }
 
 /* Grilla de 3 columnas para los pasos */
