@@ -3520,3 +3520,33 @@ body { overflow-x: clip; }
         padding-bottom: 40px;
     }
 }
+/* =========================================
+   AJUSTES MÓVIL cuando se coloca la ventana en negra a ñadir al carrito
+   ========================================= */
+/* El aviso sube para no tapar el botón flotante de WhatsApp */
+#toastNotificacion {
+    bottom: 100px;
+}
+
+/* En pantallas táctiles el efecto "hover" no debe quedarse pegado */
+@media (hover: none) {
+    .carrito-icono-btn:hover {
+        background-color: transparent;
+    }
+    .carrito-icono-btn:hover svg {
+        fill: #333;
+    }
+    .btn-añadir:hover {
+        background-color: #eef7f6;
+        color: #28BDBE;
+        transform: none;
+    }
+    .btn-añadir:active {
+        background-color: #28BDBE;   /* mientras se presiona sí se ve el cambio */
+        color: #ffffff;
+    }
+    .producto-card:hover {
+        transform: none;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+}
