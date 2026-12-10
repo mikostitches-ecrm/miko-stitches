@@ -97,6 +97,7 @@
         "precio": "10.00",
         "categoria": "Llaveros",
         "imagen": "imagen/tortuga.png",
+        "imagenes": ["imagen/tortuga-1.jpeg"],
         "descripcion": "¡Una dosis de ternura marina para llevar a todas partes! 🐢💚 Les presento este bello llavero de tortuguita tejido 100% a mano a crochet."
     },
     {
