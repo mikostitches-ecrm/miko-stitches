@@ -329,5 +329,14 @@
         "imagen": "imagen/lina-1.png",
         "imagenes": ["imagen/lina-2.png"],
         "descripcion": "Hermosa muñeca tejida a mano con delicados detalles en tonos morados y lilas, bolso de corazón y cabello único. Un regalo suave, especial y lleno de encanto."
+    },
+    {
+        "id": 40,
+        "nombre": "Patricio estrella a crochet",
+        "precio": "16.00",
+        "categoria": "Personajes",
+        "imagen": "imagen/patricio-1.jpeg",
+        "imagenes": ["imagen/patricio-2.jpeg", "imagen/patricio-3.jpeg"],
+        "descripcion": "Patricio estrella tejido a crochet en hilo rosado con detalle verde. Suave, simpático y hecho a mano, perfecto para decorar tu espacio o regalar a alguien especial."
     }
 ]
